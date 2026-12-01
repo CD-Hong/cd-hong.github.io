@@ -1,0 +1,355 @@
+/*
+ * cd-hong.github.io
+ * Layout inspired by Mina Lee's site (minalee-research.github.io),
+ * which builds on Daniel R. Jiang's template (github.com/danielrjiang/drj-webpage-design).
+ *
+ * Palette ("Easy To Read" scheme) on a #EEEEEE background.
+ * Contrast ratios against #EEEEEE (WCAG):
+ *   Phantom #594E74  6.5:1  -> accent text (links, active tab), headings accent bar
+ *   Gumbo   #79A6A4  2.3:1  -> decoration only (underlines, hover bars), never body text
+ *   Naked   #E6BDA1  1.5:1  -> currently unused
+ *   Bright Nude #FAE0CF     -> chip / tag backgrounds
+ */
+
+:root {
+    --bright-nude: #FAE0CF;
+    --naked: #E6BDA1;
+    --phantom: #594E74;
+    --gumbo: #79A6A4;
+
+    --bg: #EEEEEE;
+    --ink: #1a1a1a;
+    --text-muted: #555555;   /* 6.4:1 on --bg */
+    --text-faint: #6b6470;   /* 4.9:1 on --bg */
+    --rule: #d6d3d8;
+
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --font-sans: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+
+    --max-width: 900px;
+    --pad-x: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px; /* keep anchored headings below the sticky nav */
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--bright-nude);
+}
+
+a {
+    color: var(--phantom);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+a:hover {
+    border-bottom-color: var(--gumbo);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(238, 238, 238, 0.95);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+}
+
+.site-nav__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-nav__logo {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.site-nav__logo:hover {
+    border-bottom-color: transparent;
+    color: var(--phantom);
+}
+
+.site-nav__links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav__links a {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav__links a:hover {
+    color: var(--phantom);
+    border-bottom-color: var(--gumbo);
+}
+
+.site-nav__links a[aria-current="page"] {
+    color: var(--phantom);
+}
+
+/* Accent rule under the nav on inner pages (like the reference Teaching page) */
+.page-accent {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--pad-x);
+}
+
+.page-accent::after {
+    content: "";
+    display: block;
+    height: 3px;
+    background: var(--phantom);
+}
+
+/* ==========================================================================
+   Bio
+   ========================================================================== */
+
+.bio {
+    padding: 2.25rem 0 1rem;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 130px 1fr;   /* photo bottom ~ aligns with the last bio line */
+    column-gap: 2.5rem;
+    align-items: start;
+}
+
+.bio-photo-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.bio-photo {
+    width: 100%;            /* fill the photo column */
+    aspect-ratio: 53.98 / 85.6;   /* ISO/IEC 7810 ID-1 (credit card), portrait */
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+}
+
+.contact-info-block {
+    margin-top: 0.4rem;
+}
+
+.contact-info-line {
+    margin: 0 0 0.2rem;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.contact-info-line .label {
+    display: inline-block;
+    min-width: 3.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+}
+
+.bio-name {
+    font-family: var(--font-serif);
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0.2rem 0 0.6rem;
+}
+
+.bio-text p {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    text-align: justify;
+    hyphens: manual;
+}
+
+/* ==========================================================================
+   Sections
+   ========================================================================== */
+
+.section {
+    padding: 2rem 0 0.5rem;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    margin: 0 0 1.1rem;
+    padding-left: 0.65rem;
+    border-left: 3px solid var(--phantom);
+    line-height: 1.2;
+}
+
+.section-note {
+    margin: -0.4rem 0 0.8rem;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+}
+
+/* News */
+.news-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.news-item {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+}
+
+.news-date {
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding-top: 0.1rem;
+}
+
+/* Papers */
+.paper {
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.paper:last-child {
+    border-bottom: none;
+}
+
+.paper-title {
+    margin: 0 0 0.15rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.paper-authors {
+    margin: 0 0 0.15rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.paper-presentations {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.paper-presentations .label {
+    font-style: italic;
+    color: var(--text-faint);
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* Inner page heading (Teaching) */
+.page-header {
+    padding: 2rem 0 1rem;
+    border-bottom: 1px solid var(--rule);
+}
+
+.page-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Page bottom / helpers
+   ========================================================================== */
+
+main {
+    padding-bottom: 4rem;
+}
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    body {
+        font-size: 16px;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* No photo on mobile */
+    .bio-photo-col {
+        display: none;
+    }
+
+
+    .bio-text p {
+        text-align: left;
+    }
+
+    .news-item {
+        grid-template-columns: 1fr;
+        row-gap: 0.1rem;
+    }
+}
